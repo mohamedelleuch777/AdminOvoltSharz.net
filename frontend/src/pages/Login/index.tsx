@@ -1,64 +1,14 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { AuthAPI, TokenService } from "../../services/api";
+import { FormCheck, FormInput, FormLabel } from "@/components/Base/Form";
+import Tippy from "@/components/Base/Tippy";
+import users from "@/fakers/users";
 import Button from "@/components/Base/Button";
-import { FormInput, FormLabel } from "@/components/Base/Form";
+import Alert from "@/components/Base/Alert";
 import Lucide from "@/components/Base/Lucide";
-import { AxiosError } from "axios";
 import clsx from "clsx";
+import _ from "lodash";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 function Main() {
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string>("");
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
-    if (error) setError(""); // Clear error when user types
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError("");
-
-    try {
-      const response = await AuthAPI.login(formData);
-      
-      if (response.data.ok && response.data.data) {
-        const { accessToken, refreshToken, user } = response.data.data;
-        
-        // Store tokens
-        TokenService.setToken(accessToken);
-        TokenService.setRefreshToken(refreshToken);
-        
-        // Store user data
-        localStorage.setItem("admin_user", JSON.stringify(user));
-        
-        // Navigate to dashboard
-        navigate("/dashboard");
-      } else {
-        setError(response.data.error?.message || "Login failed");
-      }
-    } catch (err) {
-      const axiosError = err as AxiosError<any>;
-      if (axiosError.response?.data?.error) {
-        setError(axiosError.response.data.error.message);
-      } else {
-        setError("Network error. Please check your connection.");
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <>
       <div className="container grid lg:h-screen grid-cols-12 lg:max-w-[1550px] 2xl:max-w-[1750px] py-10 px-5 sm:py-14 sm:px-10 md:px-36 lg:py-0 lg:pl-14 lg:pr-12 xl:px-24">
@@ -69,66 +19,98 @@ function Main() {
           ])}
         >
           <div className="relative z-10 flex flex-col justify-center w-full h-full py-2 lg:py-32">
-            {/* Ovolt & Sharz Logo */}
             <div className="rounded-[0.8rem] w-[55px] h-[55px] border border-primary/30 flex items-center justify-center">
-              <div className="relative flex items-center justify-center w-[50px] rounded-[0.6rem] h-[50px] bg-gradient-to-b from-theme-1/90 to-theme-2/90">
-                <span className="text-white font-bold text-lg">O&S</span>
+              <div className="relative flex items-center justify-center w-[50px] rounded-[0.6rem] h-[50px] bg-gradient-to-b from-theme-1/90 to-theme-2/90 bg-white">
+                <div className="w-[26px] h-[26px] relative -rotate-45 [&_div]:bg-white">
+                  <div className="absolute w-[20%] left-0 inset-y-0 my-auto rounded-full opacity-50 h-[75%]"></div>
+                  <div className="absolute w-[20%] inset-0 m-auto h-[120%] rounded-full"></div>
+                  <div className="absolute w-[20%] right-0 inset-y-0 my-auto rounded-full opacity-50 h-[75%]"></div>
+                </div>
               </div>
             </div>
             <div className="mt-10">
-              <div className="text-2xl font-medium">Admin Panel Sign In</div>
+              <div className="text-2xl font-medium">Sign In</div>
               <div className="mt-2.5 text-slate-600 dark:text-slate-400">
-                Ovolt & Sharz Management Dashboard
+                Don't have an account?{" "}
+                <a className="font-medium text-primary" href="">
+                  Sign Up
+                </a>
               </div>
-              
-              {error && (
-                <div className="flex items-center px-4 py-3 mt-4 bg-danger/10 border border-danger/20 rounded-[0.6rem] text-danger">
-                  <Lucide icon="AlertCircle" className="w-5 h-5 mr-2" />
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="mt-6">
+              <Alert
+                variant="outline-primary"
+                className="flex items-center px-4 py-3 my-7 bg-primary/5 border-primary/20 rounded-[0.6rem] leading-[1.7]"
+              >
+                {({ dismiss }) => (
+                  <>
+                    <div className="">
+                      <Lucide
+                        icon="Lightbulb"
+                        className="stroke-[0.8] w-7 h-7 mr-2 fill-primary/10"
+                      />
+                    </div>
+                    <div className="ml-1 mr-8">
+                      Welcome to <span className="font-medium">Tailwise</span>{" "}
+                      demo! Simply click{" "}
+                      <span className="font-medium">Sign In</span> to explore
+                      and access our documentation.
+                    </div>
+                    <Alert.DismissButton
+                      type="button"
+                      className="btn-close text-primary"
+                      onClick={dismiss}
+                      aria-label="Close"
+                    >
+                      <Lucide icon="X" className="w-5 h-5" />
+                    </Alert.DismissButton>
+                  </>
+                )}
+              </Alert>
+              <div className="mt-6">
                 <FormLabel>Email*</FormLabel>
                 <FormInput
-                  type="email"
+                  type="text"
                   className="block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80"
-                  placeholder="admin@ovolt.com"
-                  value={formData.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
-                  required
-                  disabled={isLoading}
+                  placeholder={users.fakeUsers()[0].email}
                 />
                 <FormLabel className="mt-4">Password*</FormLabel>
                 <FormInput
                   type="password"
                   className="block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80"
                   placeholder="************"
-                  value={formData.password}
-                  onChange={(e) => handleInputChange("password", e.target.value)}
-                  required
-                  disabled={isLoading}
                 />
-                
+                <div className="flex mt-4 text-xs text-slate-500 sm:text-sm">
+                  <div className="flex items-center mr-auto">
+                    <FormCheck.Input
+                      id="remember-me"
+                      type="checkbox"
+                      className="mr-2.5 border"
+                    />
+                    <label
+                      className="cursor-pointer select-none"
+                      htmlFor="remember-me"
+                    >
+                      Remember me
+                    </label>
+                  </div>
+                  <a href="">Forgot Password?</a>
+                </div>
                 <div className="mt-5 text-center xl:mt-8 xl:text-left">
                   <Button
-                    type="submit"
                     variant="primary"
                     rounded
-                    className="bg-gradient-to-r from-theme-1/70 to-theme-2/70 w-full py-3.5"
-                    disabled={isLoading || !formData.email || !formData.password}
+                    className="bg-gradient-to-r from-theme-1/70 to-theme-2/70 w-full py-3.5 xl:mr-3 dark:border-darkmode-400"
                   >
-                    {isLoading ? (
-                      <div className="flex items-center justify-center">
-                        <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
-                        Signing In...
-                      </div>
-                    ) : (
-                      "Sign In"
-                    )}
+                    Sign In
+                  </Button>
+                  <Button
+                    variant="outline-secondary"
+                    rounded
+                    className="bg-white/70 w-full py-3.5 mt-3 dark:bg-darkmode-400"
+                  >
+                    Sign Up
                   </Button>
                 </div>
-              </form>
+              </div>
             </div>
           </div>
         </div>
@@ -150,36 +132,61 @@ function Main() {
         >
           <div className="sticky top-0 z-10 flex-col justify-center hidden h-screen ml-16 lg:flex xl:ml-28 2xl:ml-36">
             <div className="leading-[1.4] text-[2.6rem] xl:text-5xl font-medium xl:leading-[1.2] text-white">
-              Multi-Brand <br /> Admin Dashboard
+              Embrace Excellence <br /> in Dashboard Development
             </div>
             <div className="mt-5 text-base leading-relaxed xl:text-lg text-white/70">
-              Comprehensive management system for Ovolt EV charging network 
-              and Sharz B2B energy solutions. Monitor forms, products, stations, 
-              analytics, and customer interactions from one unified platform.
+              Unlock the potential of Tailwise, where developers craft
+              meticulously structured, visually stunning dashboards with
+              feature-rich modules. Join us today to shape the future of your
+              application development.
             </div>
-            <div className="flex flex-col gap-4 mt-10">
-              <div className="flex items-center space-x-4">
-                <div className="p-3 bg-white/10 rounded-lg">
-                  <Lucide icon="Zap" className="w-6 h-6 text-white" />
+            <div className="flex flex-col gap-3 mt-10 xl:items-center xl:flex-row">
+              <div className="flex items-center">
+                <div className="w-9 h-9 2xl:w-11 2xl:h-11 image-fit zoom-in">
+                  <Tippy
+                    as="img"
+                    alt="Tailwise - Admin Dashboard Template"
+                    className="rounded-full border-[3px] border-white/50"
+                    src={users.fakeUsers()[0].photo}
+                    content={users.fakeUsers()[0].name}
+                  />
                 </div>
-                <div>
-                  <div className="text-white font-semibold">Ovolt Platform</div>
-                  <div className="text-white/70 text-sm">EV Charging Solutions</div>
+                <div className="-ml-3 w-9 h-9 2xl:w-11 2xl:h-11 image-fit zoom-in">
+                  <Tippy
+                    as="img"
+                    alt="Tailwise - Admin Dashboard Template"
+                    className="rounded-full border-[3px] border-white/50"
+                    src={users.fakeUsers()[0].photo}
+                    content={users.fakeUsers()[0].name}
+                  />
+                </div>
+                <div className="-ml-3 w-9 h-9 2xl:w-11 2xl:h-11 image-fit zoom-in">
+                  <Tippy
+                    as="img"
+                    alt="Tailwise - Admin Dashboard Template"
+                    className="rounded-full border-[3px] border-white/50"
+                    src={users.fakeUsers()[0].photo}
+                    content={users.fakeUsers()[0].name}
+                  />
+                </div>
+                <div className="-ml-3 w-9 h-9 2xl:w-11 2xl:h-11 image-fit zoom-in">
+                  <Tippy
+                    as="img"
+                    alt="Tailwise - Admin Dashboard Template"
+                    className="rounded-full border-[3px] border-white/50"
+                    src={users.fakeUsers()[0].photo}
+                    content={users.fakeUsers()[0].name}
+                  />
                 </div>
               </div>
-              <div className="flex items-center space-x-4">
-                <div className="p-3 bg-white/10 rounded-lg">
-                  <Lucide icon="Building2" className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <div className="text-white font-semibold">Sharz Platform</div>
-                  <div className="text-white/70 text-sm">B2B Energy Management</div>
-                </div>
+              <div className="text-base xl:ml-2 2xl:ml-3 text-white/70">
+                Over 7k+ strong and growing! Your journey begins here.
               </div>
             </div>
           </div>
         </div>
       </div>
+      <ThemeSwitcher />
     </>
   );
 }
