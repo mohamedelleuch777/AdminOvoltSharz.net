@@ -6,7 +6,6 @@ import Alert from "@/components/Base/Alert";
 import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
 import _ from "lodash";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
@@ -261,7 +260,6 @@ function Main() {
           </div>
         </div>
       </div>
-      <ThemeSwitcher />
     </>
   );
 }

@@ -23,23 +23,6 @@ const initialState: SideMenuState = {
       pathname: "/",
       title: "Dashboard",
     },
-    "MANAGEMENT",
-    {
-      icon: "SquareUser",
-      pathname: "/users",
-      title: "Users",
-    },
-    {
-      icon: "Table2",
-      pathname: "/products",
-      title: "Products",
-    },
-    "SETTINGS",
-    {
-      icon: "Briefcase",
-      pathname: "/settings",
-      title: "Settings",
-    },
   ],
 };
 

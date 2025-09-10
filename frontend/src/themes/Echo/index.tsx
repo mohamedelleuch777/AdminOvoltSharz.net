@@ -16,10 +16,6 @@ import users from "@/fakers/users";
 import clsx from "clsx";
 import SimpleBar from "simplebar";
 import { Menu } from "@/components/Base/Headless";
-import QuickSearch from "@/components/QuickSearch";
-import SwitchAccount from "@/components/SwitchAccount";
-import NotificationsPanel from "@/components/NotificationsPanel";
-import ActivitiesPanel from "@/components/ActivitiesPanel";
 
 function Main() {
   const dispatch = useAppDispatch();
@@ -28,10 +24,6 @@ function Main() {
     localStorage.setItem("compactMenu", val.toString());
     dispatch(setCompactMenuStore(val));
   };
-  const [quickSearch, setQuickSearch] = useState(false);
-  const [switchAccount, setSwitchAccount] = useState(false);
-  const [notificationsPanel, setNotificationsPanel] = useState(false);
-  const [activitiesPanel, setActivitiesPanel] = useState(false);
   const [compactMenuOnHover, setCompactMenuOnHover] = useState(false);
   const [activeMobileMenu, setActiveMobileMenu] = useState(false);
   const location = useLocation();
@@ -411,44 +403,10 @@ function Main() {
                   <div>⌘K</div>
                 </div>
               </div>
-              <QuickSearch
-                quickSearch={quickSearch}
-                setQuickSearch={setQuickSearch}
-              />
               {/* END: Search */}
               {/* BEGIN: Notification & User Menu */}
               <div className="flex items-center flex-1">
                 <div className="flex items-center gap-1 ml-auto">
-                  <a
-                    href=""
-                    className="p-2 text-white rounded-full hover:bg-white/5"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActivitiesPanel(true);
-                    }}
-                  >
-                    <Lucide icon="LayoutGrid" className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href=""
-                    className="p-2 text-white rounded-full hover:bg-white/5"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      requestFullscreen();
-                    }}
-                  >
-                    <Lucide icon="Expand" className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href=""
-                    className="p-2 text-white rounded-full hover:bg-white/5"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setNotificationsPanel(true);
-                    }}
-                  >
-                    <Lucide icon="Bell" className="w-[18px] h-[18px]" />
-                  </a>
                 </div>
                 <Menu className="ml-5">
                   <Menu.Button className="overflow-hidden rounded-full w-[36px] h-[36px] border-[3px] border-white/[0.15] image-fit">
@@ -458,48 +416,6 @@ function Main() {
                     />
                   </Menu.Button>
                   <Menu.Items className="w-56 mt-1">
-                    <Menu.Item
-                      onClick={() => {
-                        setSwitchAccount(true);
-                      }}
-                    >
-                      <Lucide icon="ToggleLeft" className="w-4 h-4 mr-2" />
-                      Switch Account
-                    </Menu.Item>
-                    <Menu.Divider />
-                    <Menu.Item
-                      onClick={() => {
-                        navigate("settings?page=connected-services");
-                      }}
-                    >
-                      <Lucide icon="Settings" className="w-4 h-4 mr-2" />
-                      Connected Services
-                    </Menu.Item>
-                    <Menu.Item
-                      onClick={() => {
-                        navigate("settings?page=email-settings");
-                      }}
-                    >
-                      <Lucide icon="Inbox" className="w-4 h-4 mr-2" />
-                      Email Settings
-                    </Menu.Item>
-                    <Menu.Item
-                      onClick={() => {
-                        navigate("settings?page=security");
-                      }}
-                    >
-                      <Lucide icon="Lock" className="w-4 h-4 mr-2" />
-                      Reset Password
-                    </Menu.Item>
-                    <Menu.Divider />
-                    <Menu.Item
-                      onClick={() => {
-                        navigate("settings");
-                      }}
-                    >
-                      <Lucide icon="Users" className="w-4 h-4 mr-2" />
-                      Profile Info
-                    </Menu.Item>
                     <Menu.Item
                       onClick={() => {
                         // Clear localStorage
@@ -516,18 +432,6 @@ function Main() {
                   </Menu.Items>
                 </Menu>
               </div>
-              <ActivitiesPanel
-                activitiesPanel={activitiesPanel}
-                setActivitiesPanel={setActivitiesPanel}
-              />
-              <NotificationsPanel
-                notificationsPanel={notificationsPanel}
-                setNotificationsPanel={setNotificationsPanel}
-              />
-              <SwitchAccount
-                switchAccount={switchAccount}
-                setSwitchAccount={setSwitchAccount}
-              />
               {/* END: Notification & User Menu */}
             </div>
           </div>
