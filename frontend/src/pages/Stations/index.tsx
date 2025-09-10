@@ -239,7 +239,9 @@ function Main() {
                             />
                           </Menu.Button>
                           <Menu.Items className="w-40">
-                            <Menu.Item>
+                            <Menu.Item 
+                              onClick={() => navigate(`/stations/${station.id}`)}
+                            >
                               <Lucide icon="Eye" className="w-4 h-4 mr-2" />
                               View Details
                             </Menu.Item>
