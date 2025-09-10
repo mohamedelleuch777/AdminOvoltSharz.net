@@ -90,6 +90,10 @@ builder.Services.AddCors(options =>
 
 // Add services
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IStationService, StationService>();
+builder.Services.AddScoped<IStationMonitoringService, StationMonitoringService>();
+builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<IStationConfigService, StationConfigService>();
 
 var app = builder.Build();
 
