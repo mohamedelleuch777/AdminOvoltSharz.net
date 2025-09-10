@@ -23,6 +23,49 @@ const initialState: SideMenuState = {
       pathname: "/",
       title: "Dashboard",
     },
+    "CHARGING STATIONS",
+    {
+      icon: "Zap",
+      title: "Station Management",
+      subMenu: [
+        {
+          icon: "List",
+          pathname: "/stations",
+          title: "All Stations",
+        },
+        {
+          icon: "Plus",
+          pathname: "/stations/create",
+          title: "Add Station",
+        },
+        {
+          icon: "Activity",
+          pathname: "/stations/monitoring",
+          title: "Monitoring",
+        },
+        {
+          icon: "MapPin",
+          pathname: "/stations/map",
+          title: "Station Map",
+        },
+      ],
+    },
+    {
+      icon: "Settings",
+      title: "Configuration",
+      subMenu: [
+        {
+          icon: "Sliders",
+          pathname: "/config/templates",
+          title: "Templates",
+        },
+        {
+          icon: "Database",
+          pathname: "/config/bulk",
+          title: "Bulk Config",
+        },
+      ],
+    },
   ],
 };
 

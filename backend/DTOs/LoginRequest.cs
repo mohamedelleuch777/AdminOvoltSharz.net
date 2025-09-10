@@ -57,3 +57,9 @@ public class ProfileUpdateRequest
 
     public Dictionary<string, object> Preferences { get; set; } = new();
 }
+
+public class RefreshTokenRequest
+{
+    [Required]
+    public string RefreshToken { get; set; } = string.Empty;
+}

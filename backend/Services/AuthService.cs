@@ -69,6 +69,22 @@ public class AuthService : IAuthService
         }
     }
 
+    public async Task<LoginResponse?> RefreshTokenAsync(string refreshToken)
+    {
+        try
+        {
+            // In a real implementation, you would validate the refresh token
+            // For now, we'll just return null to indicate invalid token
+            // You would typically store refresh tokens in database and validate them
+            return null;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error during token refresh");
+            return null;
+        }
+    }
+
     public async Task<string> GenerateJwtTokenAsync(User user)
     {
         var jwtSettings = _configuration.GetSection("JwtSettings");
