@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Lucide from "@/components/Base/Lucide";
 import Button from "@/components/Base/Button";
 import { FormInput, FormSelect } from "@/components/Base/Form";
@@ -16,6 +16,8 @@ function Main() {
     status: "all",
     brand: "all"
   });
+  const mapRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
 
   const loadStations = async () => {
     setLoading(true);
@@ -76,6 +78,94 @@ function Main() {
       default: return "Circle";
     }
   };
+
+  // Function to update markers on the map
+  const updateMapMarkers = () => {
+    if (!mapRef.current || !mapRef.current.leaflet) return;
+
+    const { map, leaflet } = mapRef.current;
+
+    // Clear existing markers
+    markersRef.current.forEach(marker => {
+      map.removeLayer(marker);
+    });
+    markersRef.current = [];
+
+    // Add new markers for filtered stations
+    filteredStations.forEach((station) => {
+      const color = getStatusColor(station.status);
+      
+      const marker = leaflet.marker([station.latitude, station.longitude], {
+        icon: leaflet.divIcon({
+          className: 'custom-marker',
+          html: `
+            <div style="
+              background-color: ${color};
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: 3px solid white;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            ">
+              <div style="
+                color: white;
+                font-size: 10px;
+                font-weight: bold;
+              ">⚡</div>
+            </div>
+          `,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        })
+      }).addTo(map);
+
+      marker.bindPopup(`
+        <div style="min-width: 200px;">
+          <h3 style="margin: 0 0 8px 0; font-weight: 600;">${station.name}</h3>
+          <p style="margin: 0 0 4px 0; font-size: 12px; color: #666;">${station.address}</p>
+          <div style="display: flex; align-items: center; margin: 4px 0;">
+            <span style="
+              display: inline-block;
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background-color: ${color};
+              margin-right: 6px;
+            "></span>
+            <span style="font-size: 12px; text-transform: capitalize;">${station.status}</span>
+          </div>
+          <div style="font-size: 12px; margin: 4px 0;">
+            Chargers: ${station.availableChargers}/${station.totalChargers} available
+          </div>
+          <div style="font-size: 12px; margin: 4px 0;">
+            Types: ${station.chargers.map(c => c.connectorType).join(", ")}
+          </div>
+        </div>
+      `);
+
+      marker.on('click', () => {
+        setSelectedStation(station);
+      });
+
+      markersRef.current.push(marker);
+    });
+
+    // Fit map to show all markers or center on selected station
+    if (selectedStation) {
+      map.setView([selectedStation.latitude, selectedStation.longitude], 15);
+    } else if (filteredStations.length > 0) {
+      const group = leaflet.featureGroup(markersRef.current);
+      map.fitBounds(group.getBounds().pad(0.1));
+    }
+  };
+
+  // Update markers when filtered stations or selected station changes
+  useEffect(() => {
+    updateMapMarkers();
+  }, [filteredStations, selectedStation]);
 
   return (
     <div className="grid grid-cols-12 gap-y-10 gap-x-6">
@@ -182,7 +272,7 @@ function Main() {
                         </div>
                         <div className={clsx("flex items-center text-xs")}>
                           <Lucide
-                            icon={getStatusIcon(station.status) as any}
+                            icon={getStatusIcon(station.status) as keyof typeof import("lucide-react")}
                             className="w-3 h-3 mr-1"
                             style={{ color: getStatusColor(station.status) }}
                           />
@@ -217,92 +307,50 @@ function Main() {
           <div className="col-span-12 lg:col-span-8">
             <div className="box box--stacked h-96 lg:h-[600px]">
               <LeafletMapLoader
-                init={(leaflet, mapElement) => {
-                  // Default map center (you might want to center based on stations)
-                  const map = leaflet.map(mapElement, {
-                    center: [40.7128, -74.0060], // New York coordinates as default
-                    zoom: 10
+                init={(callback) => {
+                  const mapInstance = callback({
+                    config: {
+                      center: [40.7128, -74.0060], // New York coordinates as default
+                      zoom: 10
+                    }
                   });
+                  
+                  if (mapInstance) {
+                    // Handle the async nature of mapInstance
+                    if (mapInstance instanceof Promise) {
+                      mapInstance.then(result => {
+                        if (result) {
+                          const { map, leaflet } = result;
+                          
+                          // Add tile layer
+                          leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '© OpenStreetMap contributors'
+                          }).addTo(map);
 
-                  // Add tile layer
-                  leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors'
-                  }).addTo(map);
+                          // Store map reference for later use
+                          mapRef.current = { map, leaflet };
+                          
+                          // Trigger initial marker setup
+                          updateMapMarkers();
+                        }
+                      });
+                    } else if (mapInstance && typeof mapInstance === 'object' && 'map' in mapInstance && 'leaflet' in mapInstance) {
+                      const { map, leaflet } = mapInstance as any;
+                      
+                      // Add tile layer
+                      leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                      }).addTo(map);
 
-                  // Add markers for stations
-                  filteredStations.forEach((station) => {
-                    const color = getStatusColor(station.status);
+                      // Store map reference for later use
+                      mapRef.current = { map, leaflet };
+                      
+                      // Trigger initial marker setup
+                      updateMapMarkers();
+                    }
                     
-                    const marker = leaflet.marker([station.latitude, station.longitude], {
-                      icon: leaflet.divIcon({
-                        className: 'custom-marker',
-                        html: `
-                          <div style="
-                            background-color: ${color};
-                            width: 20px;
-                            height: 20px;
-                            border-radius: 50%;
-                            border: 3px solid white;
-                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                          ">
-                            <div style="
-                              color: white;
-                              font-size: 10px;
-                              font-weight: bold;
-                            ">⚡</div>
-                          </div>
-                        `,
-                        iconSize: [26, 26],
-                        iconAnchor: [13, 13]
-                      })
-                    }).addTo(map);
-
-                    marker.bindPopup(`
-                      <div style="min-width: 200px;">
-                        <h3 style="margin: 0 0 8px 0; font-weight: 600;">${station.name}</h3>
-                        <p style="margin: 0 0 4px 0; font-size: 12px; color: #666;">${station.address}</p>
-                        <div style="display: flex; align-items: center; margin: 4px 0;">
-                          <span style="
-                            display: inline-block;
-                            width: 8px;
-                            height: 8px;
-                            border-radius: 50%;
-                            background-color: ${color};
-                            margin-right: 6px;
-                          "></span>
-                          <span style="font-size: 12px; text-transform: capitalize;">${station.status}</span>
-                        </div>
-                        <div style="font-size: 12px; margin: 4px 0;">
-                          Chargers: ${station.availableChargers}/${station.totalChargers} available
-                        </div>
-                        <div style="font-size: 12px; margin: 4px 0;">
-                          Types: ${station.chargers.map(c => c.connectorType).join(", ")}
-                        </div>
-                      </div>
-                    `);
-
-                    marker.on('click', () => {
-                      setSelectedStation(station);
-                    });
-                  });
-
-                  // If there's a selected station, center the map on it
-                  if (selectedStation) {
-                    map.setView([selectedStation.latitude, selectedStation.longitude], 15);
-                  } else if (filteredStations.length > 0) {
-                    // Fit map to show all stations
-                    const group = leaflet.featureGroup(
-                      filteredStations.map(station =>
-                        leaflet.marker([station.latitude, station.longitude])
-                      )
-                    );
-                    map.fitBounds(group.getBounds().pad(0.1));
+                    return mapInstance;
                   }
-
-                  return map;
                 }}
                 className="w-full h-full rounded-lg"
               />
@@ -327,7 +375,7 @@ function Main() {
                     <div className="text-sm font-medium mb-2">Status</div>
                     <div className={clsx("flex items-center")}>
                       <Lucide
-                        icon={getStatusIcon(selectedStation.status) as any}
+                        icon={getStatusIcon(selectedStation.status) as keyof typeof import("lucide-react")}
                         className="w-4 h-4 mr-2"
                         style={{ color: getStatusColor(selectedStation.status) }}
                       />
