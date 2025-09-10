@@ -2,7 +2,7 @@ import "@/assets/css/vendors/simplebar.css";
 import "@/assets/css/themes/echo.css";
 import { Transition } from "react-transition-group";
 import Breadcrumb from "@/components/Base/Breadcrumb";
-import { useState, useEffect, createRef } from "react";
+import { useState, useEffect, createRef, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { selectSideMenu } from "@/stores/sideMenuSlice";
 import {
@@ -34,8 +34,27 @@ function Main() {
   const sideMenuStore = useAppSelector(selectSideMenu);
   const sideMenu = () => nestedMenu(sideMenuStore, location);
   const scrollableRef = createRef<HTMLDivElement>();
+  const subMenuRefs = useRef<{ [key: number]: React.RefObject<HTMLUListElement> }>({});
+  const thirdLevelMenuRefs = useRef<{ [key: string]: React.RefObject<HTMLUListElement> }>({});
+
+  // Helper function to get or create ref
+  const getSubMenuRef = (menuKey: number) => {
+    if (!subMenuRefs.current[menuKey]) {
+      subMenuRefs.current[menuKey] = createRef<HTMLUListElement>();
+    }
+    return subMenuRefs.current[menuKey];
+  };
+
+  const getThirdLevelMenuRef = (menuKey: number, subMenuKey: number) => {
+    const key = `${menuKey}-${subMenuKey}`;
+    if (!thirdLevelMenuRefs.current[key]) {
+      thirdLevelMenuRefs.current[key] = createRef<HTMLUListElement>();
+    }
+    return thirdLevelMenuRefs.current[key];
+  };
 
   const [topBarActive, setTopBarActive] = useState(false);
+  const [quickSearch, setQuickSearch] = useState(false);
 
   const toggleCompactMenu = (event: React.MouseEvent) => {
     event.preventDefault();
@@ -208,11 +227,19 @@ function Main() {
                     {menu.subMenu && (
                       <Transition
                         in={menu.activeDropdown}
-                        onEnter={enter}
-                        onExit={leave}
+                        onEnter={() => {
+                          const element = getSubMenuRef(menuKey).current;
+                          if (element) enter(element);
+                        }}
+                        onExit={() => {
+                          const element = getSubMenuRef(menuKey).current;
+                          if (element) leave(element);
+                        }}
                         timeout={300}
+                        nodeRef={getSubMenuRef(menuKey)}
                       >
                         <ul
+                          ref={getSubMenuRef(menuKey)}
                           className={clsx([
                             "",
                             { block: menu.activeDropdown },
@@ -260,11 +287,19 @@ function Main() {
                               {subMenu.subMenu && (
                                 <Transition
                                   in={subMenu.activeDropdown}
-                                  onEnter={enter}
-                                  onExit={leave}
+                                  onEnter={() => {
+                                    const element = getThirdLevelMenuRef(menuKey, subMenuKey).current;
+                                    if (element) enter(element);
+                                  }}
+                                  onExit={() => {
+                                    const element = getThirdLevelMenuRef(menuKey, subMenuKey).current;
+                                    if (element) leave(element);
+                                  }}
                                   timeout={300}
+                                  nodeRef={getThirdLevelMenuRef(menuKey, subMenuKey)}
                                 >
                                   <ul
+                                    ref={getThirdLevelMenuRef(menuKey, subMenuKey)}
                                     className={clsx([
                                       "",
                                       {

@@ -42,6 +42,15 @@ function Router() {
           path: "/stations/map",
           element: <StationsMap />,
         },
+        // Configuration Routes
+        {
+          path: "/config/templates",
+          element: <div className="p-8"><h1 className="text-2xl font-bold">Templates Configuration</h1><p className="mt-4 text-slate-600">Template configuration page coming soon.</p></div>,
+        },
+        {
+          path: "/config/bulk",
+          element: <div className="p-8"><h1 className="text-2xl font-bold">Bulk Configuration</h1><p className="mt-4 text-slate-600">Bulk configuration page coming soon.</p></div>,
+        },
       ],
     },
     {

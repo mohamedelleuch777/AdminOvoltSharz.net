@@ -12,26 +12,25 @@ function Pagination({ className, children }: PaginationProps) {
   );
 }
 
-interface LinkProps
-  extends React.PropsWithChildren,
-    React.ComponentPropsWithoutRef<"li"> {
+interface LinkProps extends React.PropsWithChildren {
   active?: boolean;
   disabled?: boolean;
+  onClick?: () => void;
+  className?: string;
 }
 
-Pagination.Link = ({ className, active, disabled, children, onClick, ...props }: LinkProps) => {
+Pagination.Link = ({ className, active, disabled, children, onClick }: LinkProps) => {
   return (
-    <li className="flex-1 sm:flex-initial" {...props}>
+    <li className="flex-1 sm:flex-initial">
       <Button
         as="a"
-        disabled={disabled}
-        onClick={onClick}
+        onClick={disabled ? undefined : onClick}
         className={twMerge([
           "min-w-0 sm:min-w-[40px] font-normal flex items-center justify-center text-slate-800 sm:mr-2 dark:text-slate-300 px-1 sm:px-3 h-full",
           active &&
             "rounded-[0.5rem] bg-white font-medium dark:bg-darkmode-400",
           !active && "shadow-none border-transparent",
-          disabled && "opacity-50 cursor-not-allowed",
+          disabled && "opacity-50 cursor-not-allowed pointer-events-none",
           className,
         ])}
       >
