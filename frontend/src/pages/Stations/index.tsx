@@ -8,6 +8,7 @@ import Pagination from "@/components/Base/Pagination";
 import { Menu } from "@/components/Base/Headless";
 import Tippy from "@/components/Base/Tippy";
 import { stationsService, Station, StationSearchRequest } from "@/services/stations";
+import { PaginationMeta } from "@/services/api";
 import clsx from "clsx";
 
 function Main() {
@@ -83,7 +84,7 @@ function Main() {
     }
   };
 
-  const getStatusIcon = (status: string) => {
+  const getStatusIcon = (status: string): keyof typeof import("lucide-react") => {
     switch (status) {
       case "operational": return "CheckCircle";
       case "maintenance": return "AlertTriangle";
@@ -199,7 +200,7 @@ function Main() {
                     <Table.Td className="box shadow-[5px_3px_5px_#00000005] first:border-l last:border-r first:rounded-l-[0.6rem] last:rounded-r-[0.6rem] border-x-0 dark:bg-darkmode-600">
                       <div className={clsx("flex items-center", getStatusColor(station.status))}>
                         <Lucide
-                          icon={getStatusIcon(station.status) as any}
+                          icon={getStatusIcon(station.status)}
                           className="w-3.5 h-3.5 mr-2"
                         />
                         <span className="capitalize">{station.status}</span>

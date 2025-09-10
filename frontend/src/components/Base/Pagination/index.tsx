@@ -16,18 +16,22 @@ interface LinkProps
   extends React.PropsWithChildren,
     React.ComponentPropsWithoutRef<"li"> {
   active?: boolean;
+  disabled?: boolean;
 }
 
-Pagination.Link = ({ className, active, children }: LinkProps) => {
+Pagination.Link = ({ className, active, disabled, children, onClick, ...props }: LinkProps) => {
   return (
-    <li className="flex-1 sm:flex-initial">
+    <li className="flex-1 sm:flex-initial" {...props}>
       <Button
         as="a"
+        disabled={disabled}
+        onClick={onClick}
         className={twMerge([
           "min-w-0 sm:min-w-[40px] font-normal flex items-center justify-center text-slate-800 sm:mr-2 dark:text-slate-300 px-1 sm:px-3 h-full",
           active &&
             "rounded-[0.5rem] bg-white font-medium dark:bg-darkmode-400",
           !active && "shadow-none border-transparent",
+          disabled && "opacity-50 cursor-not-allowed",
           className,
         ])}
       >

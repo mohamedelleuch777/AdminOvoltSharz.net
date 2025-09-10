@@ -1,16 +1,31 @@
 import * as lucideIcons from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-export const { icons } = lucideIcons;
+// Export all icons for external use
+export const icons = lucideIcons;
 
 interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
-  icon: keyof typeof icons;
+  icon: keyof typeof lucideIcons;
   title?: string;
 }
 
 function Lucide(props: LucideProps) {
   const { icon, className, ...computedProps } = props;
-  const Component = icons[props.icon];
+  const Component = lucideIcons[props.icon] as React.ComponentType<any>;
+  
+  // Handle case where icon doesn't exist
+  if (!Component) {
+    console.warn(`Icon "${props.icon}" not found in lucide-react`);
+    const { title, ...divProps } = computedProps;
+    return (
+      <div
+        {...(divProps as React.HTMLAttributes<HTMLDivElement>)}
+        className={twMerge(["w-5 h-5 border border-dashed border-gray-300", props.className])}
+        title={title || `Missing icon: ${props.icon}`}
+      />
+    );
+  }
+  
   return (
     <Component
       {...computedProps}

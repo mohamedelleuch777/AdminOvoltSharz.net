@@ -1,9 +1,17 @@
 // API Configuration and Base Service
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5054';
 
+export interface PaginationMeta {
+  page: number;
+  perPage: number;
+  total: number;
+  totalPages: number;
+}
+
 export interface ApiResponse<T> {
   ok: boolean;
   data?: T;
+  meta?: PaginationMeta;
   error?: {
     code: string;
     message: string;
