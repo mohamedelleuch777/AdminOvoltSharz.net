@@ -502,7 +502,12 @@ function Main() {
                     </Menu.Item>
                     <Menu.Item
                       onClick={() => {
-                        navigate("login");
+                        // Clear localStorage
+                        localStorage.removeItem('access_token');
+                        localStorage.removeItem('refresh_token');
+                        localStorage.removeItem('user');
+                        
+                        navigate("/login");
                       }}
                     >
                       <Lucide icon="Power" className="w-4 h-4 mr-2" />

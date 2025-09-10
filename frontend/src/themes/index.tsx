@@ -1,13 +1,10 @@
-import { selectTheme, getTheme } from "@/stores/themeSlice";
 import { selectPageLoader } from "@/stores/pageLoaderSlice";
 import { useAppSelector } from "@/stores/hooks";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { Transition } from "@headlessui/react";
+import Echo from "./Echo";
 
 function Main() {
-  const theme = useAppSelector(selectTheme);
   const pageLoader = useAppSelector(selectPageLoader);
-  const Component = getTheme(theme).component;
 
   return (
     <div>
@@ -20,7 +17,7 @@ function Main() {
         leaveFrom="opacity-100"
         leaveTo="opacity-0"
       >
-        <Component />
+        <Echo />
       </Transition>
       <Transition
         className="fixed inset-0 dark:bg-darkmode-600"
@@ -53,7 +50,6 @@ function Main() {
           ></path>
         </svg>
       </Transition>
-      <ThemeSwitcher />
     </div>
   );
 }

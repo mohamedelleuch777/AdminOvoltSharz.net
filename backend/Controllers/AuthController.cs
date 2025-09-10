@@ -61,6 +61,39 @@ public class AuthController : ControllerBase
         return Ok(ApiResponse<object>.Success(new { message = "Logged out successfully" }));
     }
 
+    [HttpPost("refresh")]
+    public async Task<ActionResult<ApiResponse<LoginResponse>>> RefreshToken([FromBody] RefreshTokenRequest request)
+    {
+        try
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ApiResponse<LoginResponse>.Failure(
+                    "INVALID_INPUT", 
+                    "Invalid input data",
+                    ModelState));
+            }
+
+            var loginResponse = await _authService.RefreshTokenAsync(request.RefreshToken);
+            
+            if (loginResponse == null)
+            {
+                return Unauthorized(ApiResponse<LoginResponse>.Failure(
+                    "INVALID_REFRESH_TOKEN", 
+                    "Invalid or expired refresh token"));
+            }
+
+            return Ok(ApiResponse<LoginResponse>.Success(loginResponse));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error during token refresh");
+            return StatusCode(500, ApiResponse<LoginResponse>.Failure(
+                "INTERNAL_ERROR", 
+                "An error occurred during token refresh"));
+        }
+    }
+
     [HttpGet("profile")]
     [Authorize]
     public async Task<ActionResult<ApiResponse<UserDto>>> GetProfile()

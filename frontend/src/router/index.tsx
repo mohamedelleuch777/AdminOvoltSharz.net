@@ -7,12 +7,17 @@ import Login from "../pages/Login";
 import LandingPage from "../pages/LandingPage";
 
 import Layout from "../themes";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 function Router() {
   const routes = [
     {
       path: "/",
-      element: <Layout />,
+      element: (
+        <ProtectedRoute>
+          <Layout />
+        </ProtectedRoute>
+      ),
       children: [
         {
           path: "/",
@@ -37,7 +42,7 @@ function Router() {
       element: <LandingPage />,
     },
     {
-      path: "login",
+      path: "/login",
       element: <Login />,
     },
   ];

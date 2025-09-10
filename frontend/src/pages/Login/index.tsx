@@ -7,8 +7,57 @@ import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
 import _ from "lodash";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { useState, useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 function Main() {
+  const { login, isAuthenticated, isLoading } = useAuth();
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({ email: '', password: '', rememberMe: false });
+  const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated && !isLoading) {
+      navigate('/', { replace: true });
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      const result = await login({
+        email: formData.email,
+        password: formData.password,
+        rememberMe: formData.rememberMe
+      });
+
+      if (!result.success) {
+        setError(result.error || 'Login failed');
+      }
+    } catch (err) {
+      setError('An unexpected error occurred');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleInputChange = (field: string, value: string | boolean) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    if (error) setError('');
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
   return (
     <>
       <div className="container grid lg:h-screen grid-cols-12 lg:max-w-[1550px] 2xl:max-w-[1750px] py-10 px-5 sm:py-14 sm:px-10 md:px-36 lg:py-0 lg:pl-14 lg:pr-12 xl:px-24">
@@ -65,18 +114,40 @@ function Main() {
                   </>
                 )}
               </Alert>
-              <div className="mt-6">
+              {error && (
+                <Alert
+                  variant="outline-danger"
+                  className="flex items-center px-4 py-3 my-7 bg-danger/5 border-danger/20 rounded-[0.6rem] leading-[1.7]"
+                >
+                  <div className="">
+                    <Lucide
+                      icon="AlertCircle"
+                      className="stroke-[0.8] w-7 h-7 mr-2 fill-danger/10"
+                    />
+                  </div>
+                  <div className="ml-1 mr-8">
+                    {error}
+                  </div>
+                </Alert>
+              )}
+              <form onSubmit={handleSubmit} className="mt-6">
                 <FormLabel>Email*</FormLabel>
                 <FormInput
-                  type="text"
+                  type="email"
+                  required
                   className="block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80"
-                  placeholder={users.fakeUsers()[0].email}
+                  placeholder="admin@ovolt.com"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
                 />
                 <FormLabel className="mt-4">Password*</FormLabel>
                 <FormInput
                   type="password"
+                  required
                   className="block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80"
-                  placeholder="************"
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={(e) => handleInputChange('password', e.target.value)}
                 />
                 <div className="flex mt-4 text-xs text-slate-500 sm:text-sm">
                   <div className="flex items-center mr-auto">
@@ -84,6 +155,8 @@ function Main() {
                       id="remember-me"
                       type="checkbox"
                       className="mr-2.5 border"
+                      checked={formData.rememberMe}
+                      onChange={(e) => handleInputChange('rememberMe', e.target.checked)}
                     />
                     <label
                       className="cursor-pointer select-none"
@@ -92,25 +165,27 @@ function Main() {
                       Remember me
                     </label>
                   </div>
-                  <a href="">Forgot Password?</a>
+                  <a href="/forgot-password">Forgot Password?</a>
                 </div>
                 <div className="mt-5 text-center xl:mt-8 xl:text-left">
                   <Button
+                    type="submit"
                     variant="primary"
                     rounded
-                    className="bg-gradient-to-r from-theme-1/70 to-theme-2/70 w-full py-3.5 xl:mr-3 dark:border-darkmode-400"
+                    disabled={isSubmitting || !formData.email || !formData.password}
+                    className="bg-gradient-to-r from-theme-1/70 to-theme-2/70 w-full py-3.5 xl:mr-3 dark:border-darkmode-400 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Sign In
-                  </Button>
-                  <Button
-                    variant="outline-secondary"
-                    rounded
-                    className="bg-white/70 w-full py-3.5 mt-3 dark:bg-darkmode-400"
-                  >
-                    Sign Up
+                    {isSubmitting ? (
+                      <div className="flex items-center justify-center">
+                        <Lucide icon="Loader" className="w-4 h-4 mr-2 animate-spin" />
+                        Signing In...
+                      </div>
+                    ) : (
+                      'Sign In'
+                    )}
                   </Button>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>
