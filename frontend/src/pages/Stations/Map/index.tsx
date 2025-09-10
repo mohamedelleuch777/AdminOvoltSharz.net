@@ -18,6 +18,7 @@ function Main() {
   });
   const mapRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
+  const mapReadyRef = useRef<boolean>(false);
 
   const loadStations = async () => {
     setLoading(true);
@@ -81,46 +82,54 @@ function Main() {
 
   // Function to update markers on the map
   const updateMapMarkers = () => {
-    if (!mapRef.current || !mapRef.current.leaflet) return;
+    if (!mapRef.current || !mapRef.current.leaflet || !mapReadyRef.current) return;
 
     const { map, leaflet } = mapRef.current;
 
+    // Additional safety check - ensure map container exists
+    if (!map.getContainer()) return;
+
     // Clear existing markers
     markersRef.current.forEach(marker => {
-      map.removeLayer(marker);
+      try {
+        map.removeLayer(marker);
+      } catch (e) {
+        // Silently ignore errors when removing markers
+      }
     });
     markersRef.current = [];
 
     // Add new markers for filtered stations
     filteredStations.forEach((station) => {
-      const color = getStatusColor(station.status);
-      
-      const marker = leaflet.marker([station.latitude, station.longitude], {
-        icon: leaflet.divIcon({
-          className: 'custom-marker',
-          html: `
-            <div style="
-              background-color: ${color};
-              width: 20px;
-              height: 20px;
-              border-radius: 50%;
-              border: 3px solid white;
-              box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            ">
+      try {
+        const color = getStatusColor(station.status);
+        
+        const marker = leaflet.marker([station.latitude, station.longitude], {
+          icon: leaflet.divIcon({
+            className: 'custom-marker',
+            html: `
               <div style="
-                color: white;
-                font-size: 10px;
-                font-weight: bold;
-              ">⚡</div>
-            </div>
-          `,
-          iconSize: [26, 26],
-          iconAnchor: [13, 13]
-        })
-      }).addTo(map);
+                background-color: ${color};
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                border: 3px solid white;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              ">
+                <div style="
+                  color: white;
+                  font-size: 10px;
+                  font-weight: bold;
+                ">⚡</div>
+              </div>
+            `,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13]
+          })
+        }).addTo(map);
 
       marker.bindPopup(`
         <div style="min-width: 200px;">
@@ -146,19 +155,28 @@ function Main() {
         </div>
       `);
 
-      marker.on('click', () => {
-        setSelectedStation(station);
-      });
+        marker.on('click', () => {
+          setSelectedStation(station);
+        });
 
-      markersRef.current.push(marker);
+        markersRef.current.push(marker);
+      } catch (e) {
+        console.warn('Failed to create marker for station:', station.id, e);
+      }
     });
 
     // Fit map to show all markers or center on selected station
-    if (selectedStation) {
-      map.setView([selectedStation.latitude, selectedStation.longitude], 15);
-    } else if (filteredStations.length > 0) {
-      const group = leaflet.featureGroup(markersRef.current);
-      map.fitBounds(group.getBounds().pad(0.1));
+    try {
+      if (selectedStation) {
+        map.setView([selectedStation.latitude, selectedStation.longitude], 15);
+      } else if (filteredStations.length > 0 && markersRef.current.length > 0) {
+        const group = leaflet.featureGroup(markersRef.current);
+        if (group.getBounds().isValid()) {
+          map.fitBounds(group.getBounds().pad(0.1));
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to update map view:', e);
     }
   };
 
@@ -166,6 +184,14 @@ function Main() {
   useEffect(() => {
     updateMapMarkers();
   }, [filteredStations, selectedStation]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      mapReadyRef.current = false;
+      markersRef.current = [];
+    };
+  }, []);
 
   return (
     <div className="grid grid-cols-12 gap-y-10 gap-x-6">
@@ -330,8 +356,11 @@ function Main() {
                           // Store map reference for later use
                           mapRef.current = { map, leaflet };
                           
-                          // Trigger initial marker setup
-                          updateMapMarkers();
+                          // Wait for map to be ready before adding markers
+                          map.whenReady(() => {
+                            mapReadyRef.current = true;
+                            updateMapMarkers();
+                          });
                         }
                       });
                     } else if (mapInstance && typeof mapInstance === 'object' && 'map' in mapInstance && 'leaflet' in mapInstance) {
@@ -345,8 +374,11 @@ function Main() {
                       // Store map reference for later use
                       mapRef.current = { map, leaflet };
                       
-                      // Trigger initial marker setup
-                      updateMapMarkers();
+                      // Wait for map to be ready before adding markers
+                      map.whenReady(() => {
+                        mapReadyRef.current = true;
+                        updateMapMarkers();
+                      });
                     }
                     
                     return mapInstance;
