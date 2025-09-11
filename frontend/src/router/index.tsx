@@ -6,6 +6,7 @@ import Login from "../pages/Login";
 import Stations from "../pages/Stations";
 import StationsCreate from "../pages/Stations/Create";
 import StationsDetail from "../pages/Stations/Detail";
+import StationsEdit from "../pages/Stations/Edit";
 import StationsMonitoring from "../pages/Stations/Monitoring";
 import StationsMap from "../pages/Stations/Map";
 
@@ -41,7 +42,7 @@ function Router() {
         },
         {
           path: "/stations/:id/edit",
-          element: <div className="p-8"><h1 className="text-2xl font-bold">Edit Station</h1><p className="mt-4 text-slate-600">Station edit page coming soon.</p></div>,
+          element: <StationsEdit />,
         },
         {
           path: "/stations/:id/config",
