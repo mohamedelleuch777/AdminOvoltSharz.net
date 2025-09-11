@@ -188,6 +188,7 @@ function Main() {
           <div className="flex-1">
             <FormInput
               placeholder="Search users..."
+              className="group-[.mode--light]:placeholder-white/70"
               value={searchRequest.search || ""}
               onChange={(e) => handleSearch(e.target.value)}
               className="w-full"
@@ -244,7 +245,7 @@ function Main() {
               ) : users.length === 0 ? (
                 <Table.Tr>
                   <Table.Td colSpan={6} className="text-center py-10">
-                    <div className="text-slate-500">No users found</div>
+                    <div className="text-slate-500 group-[.mode--light]:text-white/70">No users found</div>
                   </Table.Td>
                 </Table.Tr>
               ) : (
@@ -429,7 +430,7 @@ function Main() {
                 <Lucide icon="ChevronsRight" className="w-4 h-4" />
               </Pagination.Link>
             </Pagination>
-            <div className="text-slate-500 text-sm">
+            <div className="text-slate-500 text-sm group-[.mode--light]:text-white/80">
               Showing {((searchRequest.page || 1) - 1) * (searchRequest.perPage || 20) + 1} to{" "}
               {Math.min((searchRequest.page || 1) * (searchRequest.perPage || 20), totalUsers)} of{" "}
               {totalUsers} users

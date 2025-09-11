@@ -201,7 +201,7 @@ function Main() {
                   </div>
                   <div className="flex-1">
                     <div className="text-xl font-medium">{user.name}</div>
-                    <div className="text-slate-500 mt-1">{user.email}</div>
+                    <div className="text-slate-500 mt-1 group-[.mode--light]:text-white/80">{user.email}</div>
                     <div className="flex items-center mt-2 gap-3">
                       <span className={clsx("px-3 py-1 text-sm rounded-full", getRoleColor(user.role))}>
                         {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
@@ -221,7 +221,7 @@ function Main() {
               <div className="grid grid-cols-12 gap-4 gap-y-5">
                 <div className="col-span-12 sm:col-span-6">
                   <div className="space-y-1">
-                    <div className="text-slate-500 text-sm">User ID</div>
+                    <div className="text-slate-500 text-sm group-[.mode--light]:text-white/70">User ID</div>
                     <div className="font-medium font-mono text-sm bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded">
                       {user.id}
                     </div>
@@ -230,21 +230,21 @@ function Main() {
 
                 <div className="col-span-12 sm:col-span-6">
                   <div className="space-y-1">
-                    <div className="text-slate-500 text-sm">Account Created</div>
+                    <div className="text-slate-500 text-sm group-[.mode--light]:text-white/70">Account Created</div>
                     <div className="font-medium">{formatDate(user.createdAt)}</div>
                   </div>
                 </div>
 
                 <div className="col-span-12 sm:col-span-6">
                   <div className="space-y-1">
-                    <div className="text-slate-500 text-sm">Last Login</div>
+                    <div className="text-slate-500 text-sm group-[.mode--light]:text-white/70">Last Login</div>
                     <div className="font-medium">{formatLastLogin(user.lastLogin)}</div>
                   </div>
                 </div>
 
                 <div className="col-span-12 sm:col-span-6">
                   <div className="space-y-1">
-                    <div className="text-slate-500 text-sm">Status</div>
+                    <div className="text-slate-500 text-sm group-[.mode--light]:text-white/70">Status</div>
                     <div className={clsx("flex items-center font-medium", getStatusColor(user.status))}>
                       <Lucide
                         icon={getStatusIcon(user.status)}
@@ -267,14 +267,14 @@ function Main() {
 
               <div className="space-y-5">
                 <div>
-                  <div className="text-slate-500 text-sm mb-2">Role</div>
+                  <div className="text-slate-500 text-sm mb-2 group-[.mode--light]:text-white/70">Role</div>
                   <span className={clsx("px-3 py-2 rounded-lg text-sm font-medium", getRoleColor(user.role))}>
                     {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-slate-500 text-sm mb-2">Brand Access</div>
+                  <div className="text-slate-500 text-sm mb-2 group-[.mode--light]:text-white/70">Brand Access</div>
                   {user.brandAccess.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
                       {user.brandAccess.map((brand, idx) => (
@@ -287,13 +287,13 @@ function Main() {
                       ))}
                     </div>
                   ) : (
-                    <div className="text-slate-500 text-sm">No brand access assigned</div>
+                    <div className="text-slate-500 text-sm group-[.mode--light]:text-white/70">No brand access assigned</div>
                   )}
                 </div>
 
                 {Object.keys(user.permissions).length > 0 && (
                   <div>
-                    <div className="text-slate-500 text-sm mb-2">Permissions</div>
+                    <div className="text-slate-500 text-sm mb-2 group-[.mode--light]:text-white/70">Permissions</div>
                     <div className="space-y-2">
                       {Object.entries(user.permissions).map(([brand, perms]) => (
                         <div key={brand} className="bg-slate-50 dark:bg-slate-800 p-2 rounded">

@@ -176,7 +176,7 @@ function Main() {
                     </div>
                     <div>
                       <div className="text-lg font-medium">Reset Password</div>
-                      <div className="text-slate-500 text-sm">{user.email}</div>
+                      <div className="text-slate-500 text-sm group-[.mode--light]:text-white/80">{user.email}</div>
                     </div>
                   </div>
                 </div>
@@ -195,10 +195,10 @@ function Main() {
                         id="newPassword"
                         type="password"
                         placeholder="Enter new password"
+                      className={clsx(errors.newPassword && "border-danger", "pr-10 group-[.mode--light]:placeholder-white/70")}
                         value={formData.newPassword}
                         onChange={(e) => handleInputChange("newPassword", e.target.value)}
-                        className={clsx(errors.newPassword && "border-danger", "pr-10")}
-                      />
+                        />
                       <Button
                         type="button"
                         variant="outline-secondary"
@@ -210,7 +210,7 @@ function Main() {
                       </Button>
                     </div>
                     {errors.newPassword && <FormHelp className="text-danger">{errors.newPassword}</FormHelp>}
-                    <FormHelp>Password must be at least 8 characters long</FormHelp>
+                    <FormHelp className="group-[.mode--light]:text-white/70">Password must be at least 8 characters long</FormHelp>
                   </div>
 
                   <div>
@@ -219,9 +219,9 @@ function Main() {
                       id="confirmPassword"
                       type="password"
                       placeholder="Confirm new password"
+                      className={clsx(errors.confirmPassword && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={confirmPassword}
                       onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
-                      className={clsx(errors.confirmPassword && "border-danger")}
                     />
                     {errors.confirmPassword && <FormHelp className="text-danger">{errors.confirmPassword}</FormHelp>}
                   </div>
@@ -231,7 +231,7 @@ function Main() {
                       <Lucide icon="Info" className="w-5 h-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
                       <div className="text-sm">
                         <div className="font-medium text-primary mb-1">Security Note</div>
-                        <div className="text-slate-600 dark:text-slate-300">
+                        <div className="text-slate-600 dark:text-slate-300 group-[.mode--light]:text-white/80">
                           The new password will be securely hashed and stored. Make sure to communicate 
                           the new password to the user through a secure channel.
                         </div>

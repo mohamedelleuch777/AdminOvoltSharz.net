@@ -210,7 +210,7 @@ function Main() {
               <div className="p-5 box box--stacked">
                 <div className="border-b border-slate-200/60 dark:border-darkmode-400 mb-5 pb-5">
                   <div className="text-base font-medium">Basic Information</div>
-                  <div className="text-slate-500 text-sm mt-1">
+                  <div className="text-slate-500 text-sm mt-1 group-[.mode--light]:text-white/70">
                     User ID: {user.id}
                   </div>
                 </div>
@@ -228,9 +228,9 @@ function Main() {
                       id="name"
                       type="text"
                       placeholder="Enter full name"
+                      className={clsx(errors.name && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={formData.name}
                       onChange={(e) => handleInputChange("name", e.target.value)}
-                      className={clsx(errors.name && "border-danger")}
                     />
                     {errors.name && <FormHelp className="text-danger">{errors.name}</FormHelp>}
                   </div>
@@ -241,9 +241,9 @@ function Main() {
                       id="email"
                       type="email"
                       placeholder="Enter email address"
+                      className={clsx(errors.email && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={formData.email}
                       onChange={(e) => handleInputChange("email", e.target.value)}
-                      className={clsx(errors.email && "border-danger")}
                     />
                     {errors.email && <FormHelp className="text-danger">{errors.email}</FormHelp>}
                   </div>
@@ -264,8 +264,8 @@ function Main() {
                     <div className="space-y-2">
                       <FormLabel>Account Information</FormLabel>
                       <div className="text-sm text-slate-600 space-y-1">
-                        <div>Created: {new Date(user.createdAt).toLocaleDateString()}</div>
-                        <div>
+                        <div className="group-[.mode--light]:text-white/80">Created: {new Date(user.createdAt).toLocaleDateString()}</div>
+                        <div className="group-[.mode--light]:text-white/80">
                           Last Login: {user.lastLogin 
                             ? new Date(user.lastLogin).toLocaleDateString()
                             : "Never"
@@ -321,7 +321,7 @@ function Main() {
                         </label>
                       ))}
                     </div>
-                    <FormHelp>Select brands this user can access</FormHelp>
+                    <FormHelp className="group-[.mode--light]:text-white/70">Select brands this user can access</FormHelp>
                   </div>
                 </div>
               </div>

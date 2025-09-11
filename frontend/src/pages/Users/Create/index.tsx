@@ -173,9 +173,9 @@ function Main() {
                       id="name"
                       type="text"
                       placeholder="Enter full name"
+                      className={clsx(errors.name && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={formData.name}
                       onChange={(e) => handleInputChange("name", e.target.value)}
-                      className={clsx(errors.name && "border-danger")}
                     />
                     {errors.name && <FormHelp className="text-danger">{errors.name}</FormHelp>}
                   </div>
@@ -186,9 +186,9 @@ function Main() {
                       id="email"
                       type="email"
                       placeholder="Enter email address"
+                      className={clsx(errors.email && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={formData.email}
                       onChange={(e) => handleInputChange("email", e.target.value)}
-                      className={clsx(errors.email && "border-danger")}
                     />
                     {errors.email && <FormHelp className="text-danger">{errors.email}</FormHelp>}
                   </div>
@@ -199,12 +199,12 @@ function Main() {
                       id="password"
                       type="password"
                       placeholder="Enter password"
+                      className={clsx(errors.password && "border-danger", "group-[.mode--light]:placeholder-white/70")}
                       value={formData.password}
                       onChange={(e) => handleInputChange("password", e.target.value)}
-                      className={clsx(errors.password && "border-danger")}
                     />
                     {errors.password && <FormHelp className="text-danger">{errors.password}</FormHelp>}
-                    <FormHelp>Password must be at least 8 characters long</FormHelp>
+                    <FormHelp className="group-[.mode--light]:text-white/70">Password must be at least 8 characters long</FormHelp>
                   </div>
 
                   <div className="col-span-12 sm:col-span-6">
@@ -265,7 +265,7 @@ function Main() {
                         </label>
                       ))}
                     </div>
-                    <FormHelp>Select brands this user can access</FormHelp>
+                    <FormHelp className="group-[.mode--light]:text-white/70">Select brands this user can access</FormHelp>
                   </div>
                 </div>
               </div>
