@@ -65,6 +65,11 @@ const initialState: SideMenuState = {
           pathname: "/charging-sessions",
           title: "All Sessions",
         },
+        {
+          icon: "TrendingUp",
+          pathname: "/charging-sessions/analytics",
+          title: "Analytics",
+        },
       ],
     },
     "USER MANAGEMENT",

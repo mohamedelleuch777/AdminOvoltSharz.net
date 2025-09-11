@@ -13,6 +13,8 @@ import StationsMap from "../pages/Stations/Map";
 // Charging Session Management Pages
 import ChargingSessions from "../pages/ChargingSessions";
 import ChargingSessionsMonitoring from "../pages/ChargingSessions/Monitoring";
+import ChargingSessionsDetail from "../pages/ChargingSessions/Detail";
+import ChargingSessionsAnalytics from "../pages/ChargingSessions/Analytics";
 
 // User Management Pages
 import Users from "../pages/Users";
@@ -81,12 +83,16 @@ function Router() {
           element: <div className="p-8"><h1 className="text-2xl font-bold">Start Charging Session</h1><p className="mt-4 text-slate-600">Session creation page coming soon.</p></div>,
         },
         {
+          path: "/charging-sessions/analytics",
+          element: <ChargingSessionsAnalytics />,
+        },
+        {
           path: "/charging-sessions/:id",
-          element: <div className="p-8"><h1 className="text-2xl font-bold">Session Details</h1><p className="mt-4 text-slate-600">Session detail page coming soon.</p></div>,
+          element: <ChargingSessionsDetail />,
         },
         {
           path: "/charging-sessions/:id/realtime",
-          element: <div className="p-8"><h1 className="text-2xl font-bold">Real-time Session Data</h1><p className="mt-4 text-slate-600">Real-time data page coming soon.</p></div>,
+          element: <ChargingSessionsDetail />,
         },
         // User Management Routes
         {
