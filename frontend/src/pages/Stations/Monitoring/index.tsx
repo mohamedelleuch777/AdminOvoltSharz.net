@@ -148,7 +148,7 @@ function Main() {
     <div className="grid grid-cols-12 gap-y-10 gap-x-6">
       <div className="col-span-12">
         <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-          <div className="text-base font-medium">Station Monitoring</div>
+          <div className="text-base font-medium group-[.mode--light]:text-white">Station Monitoring</div>
           <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
             <Button
               variant="outline-primary"
@@ -169,7 +169,7 @@ function Main() {
         {/* Station Health Cards */}
         <div className="mt-8">
           <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-            <div className="text-base font-medium">Station Health Overview</div>
+            <div className="text-base font-medium group-[.mode--light]:text-white">Station Health Overview</div>
             <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
               <FormSelect className="sm:w-44">
                 <option value="all">All Stations</option>
@@ -220,7 +220,7 @@ function Main() {
         {/* Detailed Station Health Table */}
         <div className="mt-8">
           <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-            <div className="text-base font-medium">Detailed Station Status</div>
+            <div className="text-base font-medium group-[.mode--light]:text-white">Detailed Station Status</div>
           </div>
 
           <div className="mt-3 overflow-auto">
@@ -240,7 +240,7 @@ function Main() {
                     <Table.Td colSpan={5} className="text-center py-10">
                       <div className="flex items-center justify-center">
                         <Lucide icon="Loader2" className="w-6 h-6 animate-spin mr-2" />
-                        Loading station data...
+                        <span className="group-[.mode--light]:text-white">Loading station data...</span>
                       </div>
                     </Table.Td>
                   </Table.Tr>

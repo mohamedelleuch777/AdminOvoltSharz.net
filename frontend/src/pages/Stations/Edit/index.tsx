@@ -229,7 +229,7 @@ function Main() {
         <div className="col-span-12">
           <div className="flex items-center justify-center py-20">
             <Lucide icon="Loader2" className="w-8 h-8 animate-spin mr-3" />
-            <span className="text-lg">Loading station...</span>
+            <span className="text-lg group-[.mode--light]:text-white">Loading station...</span>
           </div>
         </div>
       </div>
@@ -263,7 +263,7 @@ function Main() {
       <div className="col-span-12">
         {/* Header */}
         <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-          <div className="text-base font-medium">Edit Station</div>
+          <div className="text-base font-medium group-[.mode--light]:text-white">Edit Station</div>
           <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
             <Button
               variant="outline-secondary"

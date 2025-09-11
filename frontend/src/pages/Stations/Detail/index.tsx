@@ -43,6 +43,8 @@ function Main() {
       case "operational": return "text-success";
       case "maintenance": return "text-warning";
       case "offline": return "text-danger";
+      case "available": return "text-success";
+      case "occupied": return "text-warning";
       default: return "text-slate-500";
     }
   };
@@ -52,6 +54,8 @@ function Main() {
       case "operational": return "CheckCircle";
       case "maintenance": return "AlertTriangle";
       case "offline": return "XCircle";
+      case "available": return "CheckCircle";
+      case "occupied": return "Zap";
       default: return "Circle";
     }
   };
@@ -62,7 +66,7 @@ function Main() {
         <div className="col-span-12">
           <div className="flex items-center justify-center py-20">
             <Lucide icon="Loader2" className="w-8 h-8 animate-spin mr-3" />
-            <span className="text-lg">Loading station details...</span>
+            <span className="text-lg group-[.mode--light]:text-white">Loading station details...</span>
           </div>
         </div>
       </div>
@@ -96,7 +100,7 @@ function Main() {
       <div className="col-span-12">
         {/* Header */}
         <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-          <div className="text-base font-medium">Station Details</div>
+          <div className="text-base font-medium group-[.mode--light]:text-white">Station Details</div>
           <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
             <Button
               variant="outline-primary"

@@ -197,7 +197,7 @@ function Main() {
     <div className="grid grid-cols-12 gap-y-10 gap-x-6">
       <div className="col-span-12">
         <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-          <div className="text-base font-medium">Station Map</div>
+          <div className="text-base font-medium group-[.mode--light]:text-white">Station Map</div>
           <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
             <Button
               variant="outline-primary"
@@ -266,7 +266,7 @@ function Main() {
                 {loading ? (
                   <div className="flex items-center justify-center py-8">
                     <Lucide icon="Loader2" className="w-6 h-6 animate-spin mr-2" />
-                    Loading...
+                    <span className="group-[.mode--light]:text-white">Loading...</span>
                   </div>
                 ) : filteredStations.length === 0 ? (
                   <div className="text-slate-500 text-center py-8">

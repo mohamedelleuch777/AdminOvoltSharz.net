@@ -97,7 +97,7 @@ function Main() {
     <div className="grid grid-cols-12 gap-y-10 gap-x-6">
       <div className="col-span-12">
         <div className="flex flex-col md:h-10 gap-y-3 md:items-center md:flex-row">
-          <div className="text-base font-medium">Charging Stations</div>
+          <div className="text-base font-medium group-[.mode--light]:text-white">Charging Stations</div>
           <div className="flex flex-col sm:flex-row gap-x-3 gap-y-2 md:ml-auto">
             <Button
               variant="primary"
@@ -138,12 +138,12 @@ function Main() {
           <Table className="border-spacing-y-[10px] border-separate">
             <Table.Thead>
               <Table.Tr>
-                <Table.Th className="border-b-0 whitespace-nowrap">Station</Table.Th>
-                <Table.Th className="border-b-0 whitespace-nowrap">Location</Table.Th>
-                <Table.Th className="border-b-0 whitespace-nowrap">Status</Table.Th>
-                <Table.Th className="border-b-0 whitespace-nowrap">Chargers</Table.Th>
-                <Table.Th className="border-b-0 whitespace-nowrap">Brand</Table.Th>
-                <Table.Th className="border-b-0 whitespace-nowrap">Actions</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Station</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Location</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Status</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Chargers</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Brand</Table.Th>
+                <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">Actions</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -152,7 +152,7 @@ function Main() {
                   <Table.Td colSpan={6} className="text-center py-10">
                     <div className="flex items-center justify-center">
                       <Lucide icon="Loader2" className="w-6 h-6 animate-spin mr-2" />
-                      Loading stations...
+                      <span className="group-[.mode--light]:text-white">Loading stations...</span>
                     </div>
                   </Table.Td>
                 </Table.Tr>
