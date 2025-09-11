@@ -12,6 +12,7 @@ public class AdminPanelDbContext : DbContext
     public DbSet<FormSubmission> FormSubmissions { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<Station> Stations { get; set; }
+    public DbSet<ChargingSession> ChargingSessions { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -185,6 +186,25 @@ public class AdminPanelDbContext : DbContext
             });
 
             entity.HasIndex(e => new { e.Latitude, e.Longitude });
+            entity.HasIndex(e => e.Status);
+        });
+
+        modelBuilder.Entity<ChargingSession>(entity =>
+        {
+            entity.Property(e => e.EnergyConsumed).HasColumnType("decimal(10,3)");
+            entity.Property(e => e.TotalCost).HasColumnType("decimal(10,2)");
+            entity.Property(e => e.MaxChargingAmount).HasColumnType("decimal(10,2)");
+            
+            entity.Property(e => e.SessionData)
+                .HasConversion(
+                    v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+                    v => JsonSerializer.Deserialize<Dictionary<string, object>>(v, (JsonSerializerOptions?)null) ?? new Dictionary<string, object>()
+                )
+                .HasColumnType("json");
+
+            entity.HasIndex(e => new { e.StationId, e.Status, e.StartTime });
+            entity.HasIndex(e => new { e.UserId, e.StartTime });
+            entity.HasIndex(e => e.StartTime);
             entity.HasIndex(e => e.Status);
         });
     }

@@ -188,10 +188,9 @@ function Main() {
           <div className="flex-1">
             <FormInput
               placeholder="Search users..."
-              className="group-[.mode--light]:placeholder-white/70"
+              className="group-[.mode--light]:placeholder-white/70 w-full"
               value={searchRequest.search || ""}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full"
             />
           </div>
           <div className="w-full sm:w-48">

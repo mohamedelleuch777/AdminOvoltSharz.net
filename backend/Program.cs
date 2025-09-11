@@ -95,6 +95,7 @@ builder.Services.AddScoped<IStationService, StationService>();
 builder.Services.AddScoped<IStationMonitoringService, StationMonitoringService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<IStationConfigService, StationConfigService>();
+builder.Services.AddScoped<IChargingSessionService, ChargingSessionService>();
 
 var app = builder.Build();
 
