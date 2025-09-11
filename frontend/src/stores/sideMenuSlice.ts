@@ -50,6 +50,23 @@ const initialState: SideMenuState = {
         },
       ],
     },
+    "USER MANAGEMENT",
+    {
+      icon: "Users",
+      title: "User Management",
+      subMenu: [
+        {
+          icon: "UserCheck",
+          pathname: "/users",
+          title: "All Users",
+        },
+        {
+          icon: "UserPlus",
+          pathname: "/users/create",
+          title: "Add User",
+        },
+      ],
+    },
     {
       icon: "Settings",
       title: "Configuration",

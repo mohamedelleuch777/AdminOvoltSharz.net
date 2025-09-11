@@ -10,6 +10,13 @@ import StationsEdit from "../pages/Stations/Edit";
 import StationsMonitoring from "../pages/Stations/Monitoring";
 import StationsMap from "../pages/Stations/Map";
 
+// User Management Pages
+import Users from "../pages/Users";
+import UsersCreate from "../pages/Users/Create";
+import UsersDetail from "../pages/Users/Detail";
+import UsersEdit from "../pages/Users/Edit";
+import UsersPassword from "../pages/Users/Password";
+
 import Layout from "../themes";
 import ProtectedRoute from "../components/ProtectedRoute";
 
@@ -55,6 +62,27 @@ function Router() {
         {
           path: "/stations/map",
           element: <StationsMap />,
+        },
+        // User Management Routes
+        {
+          path: "/users",
+          element: <Users />,
+        },
+        {
+          path: "/users/create",
+          element: <UsersCreate />,
+        },
+        {
+          path: "/users/:id",
+          element: <UsersDetail />,
+        },
+        {
+          path: "/users/:id/edit",
+          element: <UsersEdit />,
+        },
+        {
+          path: "/users/:id/password",
+          element: <UsersPassword />,
         },
         // Configuration Routes
         {
