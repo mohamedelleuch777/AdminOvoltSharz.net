@@ -27,7 +27,7 @@ function Main() {
 
   const [stationHealthReports, setStationHealthReports] = useState<StationHealthReport[]>([]);
   const [loading, setLoading] = useState(true);
-  const [refreshInterval, setRefreshInterval] = useState<number | null>(null);
+  const [refreshInterval, setRefreshInterval] = useState<NodeJS.Timeout | null>(null);
 
   // Mock data for demonstration
   useEffect(() => {
@@ -78,7 +78,13 @@ function Main() {
               requiresMaintenance: false
             }
           ],
-          alerts: []
+          alerts: [],
+          systemMetrics: {
+            cpuUsage: 45.2,
+            memoryUsage: 68.1,
+            diskUsage: 23.4,
+            networkLatency: 15
+          }
         },
         {
           stationId: "st-002",
@@ -98,7 +104,13 @@ function Main() {
               requiresMaintenance: true
             }
           ],
-          alerts: ["Charger maintenance required"]
+          alerts: ["Charger maintenance required"],
+          systemMetrics: {
+            cpuUsage: 78.5,
+            memoryUsage: 82.3,
+            diskUsage: 34.7,
+            networkLatency: 45
+          }
         }
       ]);
 
