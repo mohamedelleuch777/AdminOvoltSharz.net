@@ -50,6 +50,23 @@ const initialState: SideMenuState = {
         },
       ],
     },
+    "CHARGING SESSIONS",
+    {
+      icon: "Battery",
+      title: "Session Management",
+      subMenu: [
+        {
+          icon: "Activity",
+          pathname: "/charging-sessions/monitoring",
+          title: "Live Monitoring",
+        },
+        {
+          icon: "List",
+          pathname: "/charging-sessions",
+          title: "All Sessions",
+        },
+      ],
+    },
     "USER MANAGEMENT",
     {
       icon: "Users",
