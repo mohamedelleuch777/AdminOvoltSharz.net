@@ -126,7 +126,7 @@ export interface ChargingSessionStats {
 }
 
 class ChargingSessionsService {
-  async getSessions(searchRequest: ChargingSessionSearchRequest = {}): Promise<ApiResponse<ChargingSession[]>> {
+  async getSessions(searchRequest: ChargingSessionSearchRequest = {}): Promise<ApiResponse<any>> {
     const params = new URLSearchParams();
     
     if (searchRequest.page) params.append('page', searchRequest.page.toString());

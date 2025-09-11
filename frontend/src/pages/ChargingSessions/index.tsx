@@ -32,10 +32,14 @@ function Main() {
     try {
       const response = await chargingSessionsService.getSessions(searchRequest);
       if (response.ok && response.data) {
-        setSessions(response.data);
-        if (response.meta) {
-          setTotalPages(response.meta.totalPages);
-          setTotalSessions(response.meta.total);
+        // Handle paginated response structure
+        if (response.data.items) {
+          setSessions(response.data.items);
+          setTotalPages(response.data.totalPages || 1);
+          setTotalSessions(response.data.totalCount || 0);
+        } else {
+          // Fallback for direct array response
+          setSessions(Array.isArray(response.data) ? response.data : []);
         }
       }
     } catch (error) {

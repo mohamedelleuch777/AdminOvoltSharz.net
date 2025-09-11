@@ -295,6 +295,94 @@ public static class DbSeeder
             context.Stations.AddRange(sampleStations);
         }
 
+        // Seed sample charging sessions if not exists
+        if (!context.ChargingSessions.Any())
+        {
+            // First save to get station and user IDs
+            await context.SaveChangesAsync();
+            
+            var stations = context.Stations.ToList();
+            var users = context.Users.ToList();
+            
+            if (stations.Any() && users.Any())
+            {
+                var adminUser = users.First();
+                var editorUser = users.Count > 1 ? users[1] : adminUser;
+                var station = stations.First();
+                var chargers = station.Chargers.ToList();
+                
+                var random = new Random();
+                var sampleSessions = new List<ChargingSession>();
+                
+                // Create sessions for the past 30 days
+                for (int i = 0; i < 50; i++)
+                {
+                    var startTime = DateTime.UtcNow.AddDays(-random.Next(0, 30)).AddHours(-random.Next(0, 24));
+                    var user = random.Next(2) == 0 ? adminUser : editorUser;
+                    var charger = chargers[random.Next(chargers.Count)];
+                    var duration = random.Next(15, 240); // 15 minutes to 4 hours
+                    var endTime = startTime.AddMinutes(duration);
+                    var isActive = i < 3 && random.Next(3) == 0; // Some active sessions
+                    
+                    var energyConsumed = random.NextDouble() * 80.0 + 5.0; // 5-85 kWh
+                    var costPerKwh = 0.35 + (random.NextDouble() * 0.25); // $0.35-0.60 per kWh
+                    var totalCost = energyConsumed * costPerKwh;
+                    
+                    var status = isActive ? (random.Next(2) == 0 ? "active" : "starting") : 
+                               random.Next(10) == 0 ? "failed" : 
+                               random.Next(20) == 0 ? "cancelled" : "completed";
+                               
+                    var session = new ChargingSession
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        StationId = station.Id,
+                        ChargerId = charger.Id,
+                        ChargerType = charger.Type,
+                        ConnectorType = charger.ConnectorType,
+                        PowerKW = charger.PowerKW,
+                        UserId = user.Id,
+                        UserCardId = $"CARD-{random.Next(1000, 9999)}",
+                        StartTime = startTime,
+                        EndTime = isActive ? null : endTime,
+                        EnergyConsumed = isActive ? (decimal)(energyConsumed * 0.6) : (decimal)energyConsumed,
+                        TotalCost = isActive ? null : (decimal)totalCost,
+                        Status = status,
+                        FailureReason = status == "failed" ? "Connection timeout" : null,
+                        BrandCode = random.Next(2) == 0 ? "ovolt" : "sharz",
+                        MaxChargingAmount = random.Next(3) == 0 ? (decimal)(random.NextDouble() * 50 + 20) : null,
+                        MaxChargingTime = random.Next(4) == 0 ? TimeSpan.FromHours(random.Next(2, 6)) : null,
+                        SessionData = new Dictionary<string, object>
+                        {
+                            ["initialBatteryLevel"] = random.Next(10, 60),
+                            ["targetBatteryLevel"] = random.Next(70, 100),
+                            ["vehicleModel"] = new[] { "Tesla Model 3", "BMW i3", "Nissan Leaf", "Hyundai Kona" }[random.Next(4)]
+                        },
+                        CreatedAt = startTime,
+                        UpdatedAt = isActive ? DateTime.UtcNow : endTime
+                    };
+                    
+                    // Add real-time data for active sessions
+                    if (isActive)
+                    {
+                        session.SessionData["realtimeData"] = new Dictionary<string, object>
+                        {
+                            ["currentPower"] = Math.Round(charger.PowerKW * (0.7 + random.NextDouble() * 0.3), 1),
+                            ["currentVoltage"] = charger.Type == "DC" ? random.Next(380, 450) : random.Next(220, 240),
+                            ["currentCurrent"] = Math.Round(random.NextDouble() * 32 + 16, 1),
+                            ["energyConsumedSoFar"] = session.EnergyConsumed,
+                            ["estimatedTimeRemaining"] = random.Next(30, 180),
+                            ["status"] = status,
+                            ["timestamp"] = DateTime.UtcNow
+                        };
+                    }
+                    
+                    sampleSessions.Add(session);
+                }
+                
+                context.ChargingSessions.AddRange(sampleSessions);
+            }
+        }
+
         await context.SaveChangesAsync();
     }
 }

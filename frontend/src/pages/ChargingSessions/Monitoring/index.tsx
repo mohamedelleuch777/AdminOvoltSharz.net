@@ -24,7 +24,7 @@ function Main() {
     try {
       const response = await chargingSessionsService.getActiveSessions();
       if (response.ok && response.data) {
-        setActiveSessions(response.data);
+        setActiveSessions(Array.isArray(response.data) ? response.data : []);
       }
     } catch (error) {
       console.error("Failed to load active sessions:", error);

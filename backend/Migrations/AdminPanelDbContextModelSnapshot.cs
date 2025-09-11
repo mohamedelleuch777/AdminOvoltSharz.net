@@ -22,6 +22,89 @@ namespace AdminPanel.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("AdminPanel.Models.ChargingSession", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BrandCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("ChargerId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ChargerType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ConnectorType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("EndTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("EnergyConsumed")
+                        .HasColumnType("decimal(10,3)");
+
+                    b.Property<string>("FailureReason")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal?>("MaxChargingAmount")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<TimeSpan?>("MaxChargingTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<int>("PowerKW")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SessionData")
+                        .HasColumnType("json");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("StationId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<decimal?>("TotalCost")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UserCardId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StartTime");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("UserId", "StartTime");
+
+                    b.HasIndex("StationId", "Status", "StartTime");
+
+                    b.ToTable("ChargingSessions");
+                });
+
             modelBuilder.Entity("AdminPanel.Models.FormSubmission", b =>
                 {
                     b.Property<string>("Id")
@@ -258,6 +341,25 @@ namespace AdminPanel.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("AdminPanel.Models.ChargingSession", b =>
+                {
+                    b.HasOne("AdminPanel.Models.Station", "Station")
+                        .WithMany()
+                        .HasForeignKey("StationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AdminPanel.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Station");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("AdminPanel.Models.Product", b =>
