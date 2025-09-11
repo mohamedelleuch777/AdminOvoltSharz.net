@@ -221,7 +221,7 @@ function Main() {
 
         {/* Users Table */}
         <div className="mt-5 overflow-x-auto overflow-y-visible">
-          <Table className="border-spacing-y-[10px] border-separate">
+          <Table className="border-spacing-y-[10px] border-separate min-h-[400px]">
             <Table.Thead>
               <Table.Tr>
                 <Table.Th className="border-b-0 whitespace-nowrap group-[.mode--light]:text-white">User</Table.Th>
