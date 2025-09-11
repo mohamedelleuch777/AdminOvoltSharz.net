@@ -134,7 +134,7 @@ function Main() {
         </div>
 
         {/* Stations Table */}
-        <div className="mt-5 overflow-auto">
+        <div className="mt-5 overflow-x-auto overflow-y-visible">
           <Table className="border-spacing-y-[10px] border-separate">
             <Table.Thead>
               <Table.Tr>
@@ -163,7 +163,7 @@ function Main() {
                   </Table.Td>
                 </Table.Tr>
               ) : (
-                stations.map((station) => (
+                stations.map((station, index) => (
                   <Table.Tr key={station.id}>
                     <Table.Td className="box shadow-[5px_3px_5px_#00000005] first:border-l last:border-r first:rounded-l-[0.6rem] last:rounded-r-[0.6rem] border-x-0 dark:bg-darkmode-600">
                       <div className="flex items-center">
@@ -238,7 +238,16 @@ function Main() {
                               className="w-5 h-5 stroke-slate-400/70 fill-slate-400/70"
                             />
                           </Menu.Button>
-                          <Menu.Items className="w-40">
+                          <Menu.Items 
+                            className="w-40"
+                            placement={
+                              stations.length <= 2 && index === stations.length - 1 
+                                ? "top-end" 
+                                : index >= stations.length - 2 
+                                ? "top-end" 
+                                : "bottom-end"
+                            }
+                          >
                             <Menu.Item 
                               onClick={() => navigate(`/stations/${station.id}`)}
                             >
